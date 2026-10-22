@@ -10,6 +10,7 @@ const lanHosts = Object.values(networkInterfaces())
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: lanHosts,
+  devIndicators: false, // no floating Next.js badge in development (errors still show)
   cacheComponents: true,
   partialPrefetching: true,
   images: {
