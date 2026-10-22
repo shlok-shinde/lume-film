@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design working files: screenshots and screen recordings (kept locally, not in git)
+/.taste-skill/before/
+/.taste-skill/inspect/
+/.taste-skill/shots*/
+/.taste-skill/dribbble/

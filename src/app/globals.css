@@ -1,26 +1,155 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Lume · direction: the page is the object (seed 1115874490) · type: Young Serif / Source Serif 4 ·
+   colour: sheet and biro. The page is the camera's paperwork: a stack of folders on a dark desk. */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-paper: #ffffff;
+  --color-surface: #f4f4f4;
+  --color-ink: #111111;
+  --color-muted: #5f5f5f;
+  --color-biro: #1a4be0;
+  --color-biro-deep: #1238b0;
+  --color-biro-pale: #a9bcff;
+  --color-stone: #e2e2de;
+  --color-charcoal: #2a2a2a;
+  --color-desk: #111111;
+
+  --font-sans: var(--font-source-serif);
+  --font-display: var(--font-young-serif);
+  --font-text: var(--font-source-serif);
+
+  --text-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --text-body: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --text-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --text-name: clamp(4.5rem, 10vw, 10rem);
+
+  --radius-folder: 28px;
+  --radius-inner: 18px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #ffffff;
+  --foreground: #111111;
+  --accent: #1a4be0;
+  --accent-foreground: #ffffff;
+  --desk-gap: clamp(16px, 2.4vw, 40px);
+  --page-pad: calc(var(--desk-gap) + clamp(16px, 4vw, 64px));
+  --tab-w: 220px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: var(--text-body);
+  line-height: 1.55;
+}
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--color-biro); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-biro); outline-offset: 3px; }
+
+/* ---------- the desk and the folders ---------- */
+.desk { background: var(--color-desk); color: var(--color-paper); }
+
+.folder {
+  position: relative;
+  margin: 64px var(--desk-gap) 0;
+  border-radius: var(--radius-folder);
+  background: var(--folder, var(--color-paper));
+  color: var(--folder-ink, var(--color-ink));
+}
+.folder__tab {
+  position: absolute;
+  top: -43px;
+  left: calc(24px + (100% - var(--tab-w) - 48px) * var(--tab-f, 0));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 44px;
+  padding-top: 4px;
+  background: var(--folder, var(--color-paper));
+  color: var(--folder-ink, var(--color-ink));
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-decoration: none;
+  clip-path: path("M0 44 C 10 44 12 38 14 30 L 20 8 C 22 2 26 0 32 0 L 188 0 C 194 0 198 2 200 8 L 206 30 C 208 38 210 44 220 44 Z");
+}
+@media (max-width: 767px) {
+  :root { --tab-w: 160px; }
+  .folder { margin-top: 52px; border-radius: 22px; }
+  .folder__tab {
+    top: -33px; width: 160px; height: 34px;
+    clip-path: path("M0 34 C 8 34 10 29 11 23 L 16 6 C 17 2 20 0 25 0 L 135 0 C 140 0 143 2 144 6 L 149 23 C 150 29 152 34 160 34 Z");
+  }
+}
+
+/* the stack behind the hero: folders seen edge on, each a strip with its tab */
+.stack-band {
+  position: relative;
+  height: 84px;
+  border-radius: var(--radius-folder) var(--radius-folder) 0 0;
+  background: var(--folder);
+  color: var(--folder-ink);
+}
+.stack-band .folder__tab { top: -43px; }
+@media (max-width: 767px) {
+  .stack-band { height: 68px; border-radius: 22px 22px 0 0; }
+  .stack-band .folder__tab { top: -33px; }
+}
+
+/* ---------- printed things ---------- */
+.leader {
+  flex: 1 1 24px;
+  min-width: 24px;
+  height: 4px;
+  align-self: center;
+  translate: 0 4px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='4'%3E%3Ccircle cx='2' cy='2' r='2' fill='%23111111'/%3E%3C/svg%3E") space no-repeat;
+  background-position: left center;
+}
+
+.zigzag {
+  clip-path: polygon(0 10px, 3.571% 0, 7.143% 10px, 10.714% 0, 14.286% 10px, 17.857% 0, 21.429% 10px, 25% 0, 28.571% 10px, 32.143% 0, 35.714% 10px, 39.286% 0, 42.857% 10px, 46.429% 0, 50% 10px, 53.571% 0, 57.143% 10px, 60.714% 0, 64.286% 10px, 67.857% 0, 71.429% 10px, 75% 0, 78.571% 10px, 82.143% 0, 85.714% 10px, 89.286% 0, 92.857% 10px, 96.429% 0, 100% 10px,
+    100% calc(100% - 10px), 96.429% 100%, 92.857% calc(100% - 10px), 89.286% 100%, 85.714% calc(100% - 10px), 82.143% 100%, 78.571% calc(100% - 10px), 75% 100%, 71.429% calc(100% - 10px), 67.857% 100%, 64.286% calc(100% - 10px), 60.714% 100%, 57.143% calc(100% - 10px), 53.571% 100%, 50% calc(100% - 10px), 46.429% 100%, 42.857% calc(100% - 10px), 39.286% 100%, 35.714% calc(100% - 10px), 32.143% 100%, 28.571% calc(100% - 10px), 25% 100%, 21.429% calc(100% - 10px), 17.857% 100%, 14.286% calc(100% - 10px), 10.714% 100%, 7.143% calc(100% - 10px), 3.571% 100%, 0 calc(100% - 10px));
+}
+
+/* the tear-off line: a row of punched round holes */
+.perforation {
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Ccircle cx='8' cy='5' r='4' fill='%23e2e2de'/%3E%3C/svg%3E") space no-repeat;
+  background-position: center;
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in { animation: rise-in 900ms var(--ease-expo) both; animation-delay: var(--d, 0ms); }
+  .sky-drift { animation: sky-drift 40s linear infinite alternate; }
+}
+@keyframes rise-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes sky-drift { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+/* the focus ring: a long knurled track and a round thumb */
+.focus-ring { appearance: none; height: 44px; background: transparent; cursor: ew-resize; }
+.focus-ring::-webkit-slider-runnable-track { height: 14px; border-radius: 999px; background: var(--color-stone) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='14'%3E%3Crect x='2' y='3' width='2' height='8' rx='1' fill='%23111111' opacity='0.35'/%3E%3C/svg%3E") repeat-x center; }
+.focus-ring::-moz-range-track { height: 14px; border-radius: 999px; background: var(--color-stone); }
+.focus-ring::-webkit-slider-thumb { appearance: none; width: 34px; height: 34px; margin-top: -10px; border-radius: 50%; background: var(--color-biro); border: 5px solid var(--color-paper); transition: transform 140ms var(--ease-out); }
+.focus-ring::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--color-biro); border: 5px solid var(--color-paper); }
+.focus-ring:active::-webkit-slider-thumb { transform: scale(1.12); }
+
+/* section entrances, once, staggered by --i; nothing is hidden without script */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 700ms var(--ease-out), transform 950ms var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+  .js [data-reveal].is-in, .js [data-reveal][data-shown] { opacity: 1; transform: none; }
 }

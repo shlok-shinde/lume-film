@@ -1,0 +1,234 @@
+/* The material layer: card stock on a dark desk, soft-touch controls, prints in album mounts.
+   Modern tactile, not glossy: diffuse layered shadows, shadows tinted by the surface that casts them,
+   a soft light from above, and gradients only as faint glows within one hue. Loaded after globals.css. */
+
+:root {
+  /* paper grain: fine dark noise over any flat fill */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* a finer grain for saturated and dark fields, where coarse noise reads as dirt */
+  --grain-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* the desk: a matte soft-touch surface with a faint pebble */
+  --pebble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.6' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E");
+
+  --shadow-soft: 0 1px 2px rgba(10, 10, 12, 0.06), 0 8px 24px -10px rgba(10, 10, 12, 0.22);
+  --shadow-lift: 0 1px 2px rgba(10, 10, 12, 0.08), 0 18px 44px -18px rgba(10, 10, 12, 0.34);
+}
+
+/* ---------- the desk ---------- */
+.desk {
+  background-color: #0e0e10;
+  background-image:
+    radial-gradient(70% 45% at 50% 0%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 70%),
+    var(--pebble);
+}
+
+/* ---------- card stock ---------- */
+.folder {
+  background-color: var(--folder, var(--color-paper));
+  background-image: radial-gradient(110% 60% at 12% 0%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 60%), var(--grain);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 -12px 40px -22px rgba(0, 0, 0, 0.5),
+    0 48px 90px -48px rgba(0, 0, 0, 0.55);
+}
+.folder__tab {
+  background-color: var(--folder, var(--color-paper));
+  background-image: var(--grain);
+}
+.stack-band {
+  background-color: var(--folder);
+  background-image: radial-gradient(90% 140% at 10% 0%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 60%), var(--grain);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 -10px 30px -16px rgba(0, 0, 0, 0.55);
+}
+
+/* the blue and the charcoal folders: a soft light inside the colour instead of a gloss band */
+.folder[style*="color-biro"],
+.stack-band[style*="color-biro"] {
+  background-image:
+    radial-gradient(90% 70% at 88% 0%, rgba(138, 168, 255, 0.42), rgba(138, 168, 255, 0) 62%),
+    radial-gradient(70% 60% at 0% 100%, rgba(6, 22, 110, 0.38), rgba(6, 22, 110, 0) 70%),
+    var(--grain-fine);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 -12px 40px -22px rgba(0, 0, 0, 0.5),
+    0 48px 90px -48px rgba(18, 56, 176, 0.55);
+}
+[style*="color-biro"] > .folder__tab {
+  background-image: radial-gradient(120% 120% at 50% 0%, rgba(138, 168, 255, 0.35), rgba(138, 168, 255, 0) 70%), var(--grain-fine);
+}
+.folder[style*="color-charcoal"],
+.stack-band[style*="color-charcoal"] {
+  background-image:
+    radial-gradient(80% 60% at 100% 0%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 65%),
+    var(--grain-fine);
+}
+[style*="color-charcoal"] > .folder__tab { background-image: var(--grain-fine); }
+
+/* a loose sheet of paper lying on the folder */
+.paper { background-color: #fdfdfc; background-image: var(--grain); }
+.paper-stone { background-color: #e8e7e3; background-image: var(--grain); }
+/* shaped sheets (zigzag, torn) cannot carry a box-shadow, so their wrapper throws one */
+.lifted { filter: drop-shadow(0 1px 1px rgba(10, 10, 12, 0.06)) drop-shadow(0 16px 26px rgba(10, 10, 12, 0.16)); }
+.lifted-soft { box-shadow: var(--shadow-lift); }
+
+/* a strip of tape holding the drawing to the folder */
+.tape {
+  position: absolute;
+  z-index: 2;
+  width: 112px;
+  height: 30px;
+  background: rgba(244, 240, 228, 0.72);
+  background-image: var(--grain);
+  box-shadow: 0 1px 2px rgba(10, 10, 12, 0.08);
+  clip-path: polygon(3% 8%, 97% 0, 100% 92%, 2% 100%);
+}
+
+/* ---------- controls you can press ---------- */
+/* soft-touch buttons: a hairline of light on the top edge, and a shadow tinted with the button's colour */
+.press {
+  --lift: rgba(10, 10, 12, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(10, 10, 12, 0.14), 0 10px 24px -10px var(--lift);
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out), background-color 200ms ease;
+}
+.press.bg-biro { --lift: rgba(26, 75, 224, 0.6); }
+.press.bg-ink { --lift: rgba(10, 10, 12, 0.5); }
+.press-light {
+  --lift: rgba(10, 10, 12, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 1px 2px rgba(10, 10, 12, 0.1), 0 10px 24px -12px var(--lift);
+}
+@media (hover: hover) and (pointer: fine) {
+  .press:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 4px rgba(10, 10, 12, 0.12), 0 18px 34px -14px var(--lift); }
+}
+.press:active { transform: translateY(1px) scale(0.985); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 2px rgba(10, 10, 12, 0.2); }
+
+/* the frameline selector: a segmented control, the chosen lens raised out of a soft well */
+.segmented {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(10, 10, 12, 0.06);
+  box-shadow: inset 0 1px 2px rgba(10, 10, 12, 0.12), inset 0 0 0 1px rgba(10, 10, 12, 0.03);
+}
+.toggle {
+  background: transparent;
+  color: #4a4a4f;
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 220ms var(--ease-out), transform 140ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .toggle:not([aria-selected="true"]):hover { color: var(--color-ink); background: rgba(255, 255, 255, 0.5); } }
+.toggle[aria-selected="true"] {
+  background: #ffffff;
+  color: var(--color-ink);
+  box-shadow: 0 1px 2px rgba(10, 10, 12, 0.12), 0 6px 14px -6px rgba(10, 10, 12, 0.3);
+}
+.toggle:active { transform: scale(0.96); }
+
+/* the round open/close knob on the index cards */
+.knob {
+  background: #ffffff;
+  color: var(--color-ink);
+  box-shadow: 0 1px 2px rgba(10, 10, 12, 0.12), 0 6px 14px -6px rgba(10, 10, 12, 0.3);
+}
+
+/* the focus ring: matte graphite with fine ridges, and a satin focusing tab */
+.lens-ring { appearance: none; -webkit-appearance: none; width: 100%; height: 52px; background: transparent; cursor: ew-resize; }
+.lens-ring::-webkit-slider-runnable-track {
+  height: 30px;
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.09) 0 1px, rgba(255, 255, 255, 0) 1px 5px),
+    linear-gradient(180deg, #2a2b2e, #1a1b1d);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.lens-ring::-moz-range-track {
+  height: 30px;
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.09) 0 1px, rgba(255, 255, 255, 0) 1px 5px),
+    linear-gradient(180deg, #2a2b2e, #1a1b1d);
+}
+.lens-ring::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 42px;
+  height: 42px;
+  margin-top: -6px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff, #e6e7ea);
+  box-shadow: 0 0 0 1px rgba(10, 10, 12, 0.06), 0 2px 4px rgba(10, 10, 12, 0.18), 0 10px 20px -8px rgba(10, 10, 12, 0.45);
+  transition: transform 160ms var(--ease-out);
+}
+.lens-ring::-moz-range-thumb {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff, #e6e7ea);
+  box-shadow: 0 2px 4px rgba(10, 10, 12, 0.18), 0 10px 20px -8px rgba(10, 10, 12, 0.45);
+}
+.lens-ring:active::-webkit-slider-thumb { transform: scale(1.08); }
+.engraved { color: #5f5f64; }
+
+/* ---------- the camera around the finder ---------- */
+.body-shell {
+  padding: clamp(12px, 1.8vw, 20px);
+  border-radius: 40px;
+  background-color: #141416;
+  background-image: radial-gradient(90% 60% at 50% 0%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 70%), var(--pebble);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 6px rgba(10, 10, 12, 0.2),
+    0 30px 60px -30px rgba(10, 10, 12, 0.65);
+}
+.glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 42%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 0 34px rgba(0, 0, 0, 0.42);
+}
+
+/* ---------- album mounts for the prints ---------- */
+.mount {
+  padding: 14px 14px 16px;
+  border-radius: 14px;
+  background-color: #f3f2ee;
+  background-image: var(--grain);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--shadow-soft);
+}
+.mount__print { position: relative; box-shadow: 0 1px 2px rgba(10, 10, 12, 0.25); }
+.corner {
+  position: absolute;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  background: #18181a;
+}
+.corner--tl { top: -5px; left: -5px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.corner--tr { top: -5px; right: -5px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.corner--bl { bottom: -5px; left: -5px; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.corner--br { bottom: -5px; right: -5px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+
+/* ---------- index cards ---------- */
+.index-card {
+  background-color: #fdfdfc;
+  background-image: var(--grain);
+  box-shadow: inset 0 1px 0 #fff, var(--shadow-soft);
+}
+/* the red header rule sits under the question, however many lines it takes */
+.index-card__q { box-shadow: inset 0 -2px 0 rgba(214, 72, 72, 0.5); }
+/* one rule under each 32px line of the answer: measured from the text (content box), not the padding,
+   so the rules sit below the writing however the card is padded */
+.index-card__lines {
+  background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgba(26, 75, 224, 0.16) 31px 32px);
+  background-origin: content-box;
+  background-clip: content-box;
+}
+.index-tab { background-color: #fdfdfc; background-image: var(--grain); }
+
+@media (prefers-reduced-motion: reduce) {
+  .press, .toggle, .lens-ring::-webkit-slider-thumb { transition: none; }
+  .press:hover { transform: none; }
+}
