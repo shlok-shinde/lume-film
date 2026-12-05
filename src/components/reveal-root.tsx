@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect } from "react";
+import { motionWelcome } from "@/lib/motion";
 
 // Section entrances: each [data-reveal] rises in once as it enters. Without script nothing is hidden,
-// because the hidden state only applies under html.js. A shown element carries data-shown as well as
+// because the hidden state only applies under html.reveal-on. A shown element carries data-shown as well as
 // .is-in: React rewrites class names when a component re-renders, but never an attribute it did not set.
 export default function RevealRoot() {
   useEffect(() => {
     const root = document.documentElement;
     // on phones and tablets content simply stands; the entrances are for screens wide enough to stage them
-    if (!window.matchMedia("(min-width: 1024px)").matches) return;
-    root.classList.add("js");
+    if (!window.matchMedia("(min-width: 1024px)").matches || !motionWelcome()) return;
+    root.classList.add("reveal-on");
     const targets = [...document.querySelectorAll<HTMLElement>("[data-reveal]")];
     const show = (el: Element) => {
       el.classList.add("is-in");

@@ -45,3 +45,6 @@ next-env.d.ts
 /.taste-skill/inspect/
 /.taste-skill/shots*/
 /.taste-skill/dribbble/
+
+# immersive-landing QA sheets
+/.immersive-qa/

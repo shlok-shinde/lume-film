@@ -149,7 +149,5 @@ p { text-wrap: pretty; }
 .focus-ring:active::-webkit-slider-thumb { transform: scale(1.12); }
 
 /* section entrances, once, staggered by --i; nothing is hidden without script */
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 700ms var(--ease-out), transform 950ms var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
-  .js [data-reveal].is-in, .js [data-reveal][data-shown] { opacity: 1; transform: none; }
-}
+.reveal-on [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 700ms var(--ease-out), transform 950ms var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+.reveal-on [data-reveal].is-in, .reveal-on [data-reveal][data-shown] { opacity: 1; transform: none; }

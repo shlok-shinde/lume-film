@@ -3,7 +3,7 @@
 // haptic tick Safari gives when a native switch toggles. One preference, remembered, turns both off.
 // Phones keep a page silent until a tap has ended, so unlockAudio() runs on every tap and key press.
 
-export type Feedback = "press" | "toggle" | "tick" | "snap" | "paper" | "shutter" | "ratchet";
+export type Feedback = "press" | "toggle" | "tick" | "snap" | "paper" | "shutter" | "ratchet" | "detent";
 
 const KEY = "lume-feedback";
 const EVENT = "lume-feedback-change";
@@ -13,6 +13,8 @@ let noise: AudioBuffer | null = null;
 let lastTick = 0;
 let lastRatchet = 0;
 let lastRatchetBuzz = 0;
+let lastDetent = 0;
+let lastDetentBuzz = 0;
 let slide: { src: AudioBufferSourceNode; filter: BiquadFilterNode; gain: GainNode } | null = null;
 let slideIdle = 0;
 
@@ -104,7 +106,7 @@ function knock(ac: AudioContext, o: { at?: number; from: number; to: number; dur
   osc.stop(t + o.dur + 0.02);
 }
 
-const SOUNDS: Record<Feedback, (ac: AudioContext) => void> = {
+const SOUNDS: Record<Feedback, (ac: AudioContext, pitch?: number) => void> = {
   // a soft, rounded tock: a button travelling to its stop
   press: (ac) => {
     knock(ac, { from: 210, to: 120, dur: 0.06, gain: 0.22 });
@@ -133,6 +135,13 @@ const SOUNDS: Record<Feedback, (ac: AudioContext) => void> = {
   ratchet: (ac) => {
     burst(ac, { freq: 5200 + Math.random() * 900, q: 5, dur: 0.006, gain: 0.03 });
   },
+  // one click of the shutter speed dial: a spring-loaded ball dropping into its notch (bright click, a
+  // knock through the top plate, a small rebound). pitch > 1 for the faster speeds, so the turn climbs
+  detent: (ac, pitch = 1) => {
+    burst(ac, { freq: 2900 * pitch, q: 4, dur: 0.012, gain: 0.12 });
+    knock(ac, { from: 560 * pitch, to: 310 * pitch, dur: 0.035, gain: 0.08, type: "triangle" });
+    burst(ac, { at: 0.019, freq: 4300 * pitch, q: 5, dur: 0.007, gain: 0.035 });
+  },
   // a cloth focal-plane shutter: first curtain, a soft thump through the body, second curtain
   shutter: (ac) => {
     burst(ac, { freq: 1900, q: 1.1, dur: 0.035, gain: 0.32 });
@@ -151,6 +160,7 @@ const VIBRATION: Record<Feedback, number | number[]> = {
   paper: 9,
   shutter: [16, 50, 22],
   ratchet: 5,
+  detent: 8,
 };
 
 // only touch screens get the iOS fallback: on a desktop it would click a hidden control and could take
@@ -204,6 +214,42 @@ export function feedback(kind: Feedback) {
     lastRatchetBuzz = now;
   }
   haptic(kind);
+}
+
+// A sound for something the scroll did (the rack focus snapping sharp, the shutter firing, a dial
+// detent): sound only, never a vibration, and only once a tap has already woken the audio. Scrolling
+// alone never starts sound on a page.
+export function scrollSound(kind: Feedback) {
+  if (!feedbackOn() || !ctx || ctx.state !== "running") return;
+  if (kind === "tick") {
+    const now = performance.now();
+    if (now - lastTick < 35) return;
+    lastTick = now;
+  }
+  try {
+    SOUNDS[kind](ctx);
+  } catch {}
+}
+
+// The shutter dial turning under the scroll: its detent click, and on Android a short buzz per detent.
+// Browsers only allow either once the visitor has tapped or clicked the page at least once (the audio
+// context is running, userActivation.hasBeenActive), so scrolling alone stays silent and still. iOS
+// Safari offers no haptics outside a tap, so there the dial only clicks.
+export function scrollFeedback(kind: Feedback, pitch = 1) {
+  if (!feedbackOn() || typeof window === "undefined") return;
+  const now = performance.now();
+  if (now - lastDetent < 14) return; // at most one click a frame: a fling is a quick run of clicks, not a smear
+  lastDetent = now;
+  if (ctx && ctx.state === "running") {
+    try {
+      SOUNDS[kind](ctx, pitch);
+    } catch {}
+  }
+  const activated = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive;
+  if (activated && typeof navigator.vibrate === "function" && now - lastDetentBuzz >= 45) {
+    lastDetentBuzz = now;
+    navigator.vibrate(VIBRATION[kind]);
+  }
 }
 
 // ---------- the focus helicoid: a damped, continuous friction while the ring turns ----------

@@ -32,7 +32,7 @@ export default function Folder({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`folder scroll-mt-16 ${className}`} style={folderStyle(colour, tabAt)}>
+    <section id={id} aria-labelledby={`${id}-title`} data-frame className={`folder scroll-mt-16 ${className}`} style={folderStyle(colour, tabAt)}>
       <span className="folder__tab" aria-hidden="true">
         {tab}
       </span>

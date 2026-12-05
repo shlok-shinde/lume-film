@@ -3,7 +3,7 @@ import Folder, { FOLDERS } from "@/components/folder";
 import { CameraFront, CameraTop } from "@/components/camera-drawings";
 
 // Specimen values: every card carries the times measured on its own camera.
-const SPEEDS: [string, string][] = [
+export const SPEEDS: [string, string][] = [
   ["1 s", "1.01 s"],
   ["1/2", "1/2"],
   ["1/4", "1/4"],
@@ -56,8 +56,8 @@ export default function Calibration() {
             Built by hand, timed by hand
           </h2>
           <p data-reveal style={{ "--i": 1 } as CSSProperties} className="mt-6 max-w-[44ch]">
-            Each Lume One is assembled at one bench in Kyoto, from the brass chassis outwards. Before it leaves,
-            every shutter speed is measured and written on a card that ships in the box with it.
+            Each Lume One is assembled at one bench in Kyoto, from the brass chassis outwards, by one person, over
+            most of a week. The card on top of the paperwork is the record of that week.
           </p>
         </div>
         <figure className="lg:col-span-7">

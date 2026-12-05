@@ -1,12 +1,15 @@
 import Image from "next/image";
 import WaitlistForm from "@/components/waitlist-form";
 import { CameraFront } from "@/components/camera-drawings";
+import CloseTitle from "@/components/close-title";
 
-// The close: one row of tiles, cropped by both edges of the screen, the action in the middle.
+// The close: the name in the finder once more (mirroring the opening), then one row of tiles cropped by
+// both edges of the screen, the action in the middle.
 export default function CTASection() {
   return (
-    <section id="waitlist" aria-labelledby="waitlist-title" className="mt-16 scroll-mt-16 overflow-clip">
-      <div className="grid grid-cols-12 gap-3 max-md:grid-cols-2">
+    <section id="waitlist" aria-labelledby="waitlist-title" data-frame className="scroll-mt-16 overflow-clip pt-[clamp(96px,16vh,180px)]">
+      <CloseTitle />
+      <div className="mt-[clamp(40px,7vh,80px)] grid grid-cols-12 gap-3 max-md:grid-cols-2">
         <div className="relative col-span-2 -ml-6 h-[380px] overflow-clip rounded-folder max-md:order-2 max-md:col-span-1 max-md:ml-[var(--desk-gap)] max-md:h-[140px]">
           <Image src="/archive/kamo-loop-poster.jpg" alt="Sunlight on the water over the stones of the Kamo River bed" fill sizes="20vw" className="object-cover" />
         </div>

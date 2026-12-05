@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { motionWelcome } from "@/lib/motion";
 
 // A muted loop of gulls over the Kamo River. Plays only while in view, never under reduced motion.
 // WebM for most browsers, H.264 for iPhones that lack VP9; where a phone refuses autoplay (iOS Low
@@ -11,8 +12,7 @@ export default function RiverLoop() {
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (calm.matches) return;
+    if (!motionWelcome()) return; // reduced motion, or motion switched off in the footer
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) v.play().catch(() => {});
       else v.pause();

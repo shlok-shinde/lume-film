@@ -1,0 +1,181 @@
+/* The cinematic layer (immersive-landing): scenes, the title in the finder, the shutter chapter and the
+   exposure counter. Contract: without html.is-motion every section is a finished, static layout; tall
+   runways, sticky stages, stacked beats and out-of-focus first frames exist only under .is-motion. */
+
+/* ---------- scenes: a tall section, a sticky stage, one scrubbed timeline ---------- */
+.scene { position: relative; }
+.scene__stage { position: relative; min-height: 100svh; }
+.is-motion .scene { height: calc(var(--length, 3) * 100lvh); }
+.is-motion .scene__stage { position: sticky; top: 0; height: 100svh; min-height: 0; overflow: clip; }
+
+/* beats: copy that replaces copy on a held stage; a readable list when static */
+.beats { display: grid; gap: 1rem; }
+.is-motion .beats { gap: 0; grid-template-areas: "beat"; }
+.is-motion .beats > * { grid-area: beat; }
+.is-motion .beats > :not(:first-child) { visibility: hidden; }
+.beat-count { font-variant-numeric: tabular-nums; }
+html:not(.is-motion) .beat-count { display: none; }
+
+/* a cut's flash frame: rises for a frame or two and decays */
+.scene__flash { position: absolute; inset: 0; z-index: 30; background: #fff; opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* where a chapter counts as exposed (the exposure counter reads these) */
+.frame-mark { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+.frame-mark--rack { top: 60%; }
+.is-motion .frame-mark--rack { top: 200lvh; }
+@media (max-width: 767.98px) { .is-motion .frame-mark--rack { top: 162lvh; } }
+
+/* ---------- chapter 1: the title in the finder ---------- */
+.rack .scene__stage {
+  background: radial-gradient(120% 95% at 50% 42%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.5) 100%);
+}
+.finder-lines {
+  position: absolute;
+  inset: 0 var(--desk-gap);
+  width: calc(100% - 2 * var(--desk-gap));
+  height: 100%;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.finder-title {
+  --pad: 0.06em 0.12em 0.1em;
+  position: relative;
+  display: inline-block;
+  padding: var(--pad);
+  font-size: clamp(4.25rem, 13vw, 17rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+@media (max-width: 767.98px) { .finder-title { font-size: 19.5vw; } }
+
+/* the rangefinder patch over the middle of the name, and the second image seen through it */
+.patch { position: absolute; inset: 0; pointer-events: none; }
+.patch__frame {
+  position: absolute;
+  left: 33%; right: 33%; top: 9%; bottom: 7%;
+  border-radius: 0.09em;
+  background: rgb(169 188 255 / calc(0.07 + var(--glow, 0) * 0.3));
+  box-shadow:
+    inset 0 0 0 0.012em rgb(169 188 255 / calc(0.5 + var(--glow, 0) * 0.5)),
+    0 0 calc(0.05em + var(--glow, 0) * 0.5em) rgb(169 188 255 / calc(0.12 + var(--glow, 0) * 0.5));
+  mix-blend-mode: screen;
+}
+.patch__clip { position: absolute; inset: 0; clip-path: inset(9% 33% 7% 33% round 0.09em); }
+.patch__ghost {
+  position: absolute;
+  inset: 0;
+  padding: var(--pad);
+  color: var(--color-biro-pale);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.patch__ghost::before { content: attr(data-text); }   /* drawn, not text: the heading reads "Lume One" once */
+.is-motion .patch__ghost { transform: translateX(0.3em); }   /* the first frame: not yet in focus */
+html:not(.is-motion) .patch__ghost { opacity: 0; }          /* static: focused, one image */
+
+/* the lens's distance scale under the name */
+.focus-scale__rule { position: relative; height: 14px; margin-top: 4px; border-top: 1.5px solid rgba(255, 255, 255, 0.35); }
+.focus-scale__track { position: absolute; inset: 0; transform: translateX(var(--at-sharp)); }
+.is-motion .focus-scale__track { transform: translateX(var(--at-start)); }
+.focus-scale__index {
+  position: absolute; left: 0; top: -1px;
+  width: 14px; height: 12px; translate: -50% 0;
+  background: var(--color-biro-pale);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.focus-scale__live { display: none; }
+.is-motion .focus-scale__live { display: inline; }
+.is-motion .focus-scale__static { display: none; }
+
+/* ---------- chapter 2: eleven speeds (the loud chapter) ---------- */
+.speeds__panel {
+  min-height: calc(100svh - 2 * var(--desk-gap));
+  background-image:
+    radial-gradient(90% 90% at 92% 0%, rgba(138, 168, 255, 0.4), rgba(138, 168, 255, 0) 62%),
+    radial-gradient(70% 80% at 0% 100%, rgba(6, 22, 110, 0.4), rgba(6, 22, 110, 0) 70%),
+    var(--grain-fine);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.is-motion .speeds__panel { height: 100%; min-height: 0; }
+
+.speeds__dial {
+  position: absolute;
+  width: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+/* 768 and up: a macro crop on the panel's right edge, beside the copy column. Capped by the width too,
+   so a tall portrait tablet does not blow it up across the copy */
+.speeds__dial--panel { top: 50%; right: 0; height: min(136%, 82vw); transform: translate(50%, -50%); }
+.speeds__dial--reading { display: none; }
+@media (max-width: 767.98px) {
+  .speeds__dial--panel { display: none; }
+  /* phones: pinned to the readout, its centre on the panel's right edge (the column's padding away) */
+  .speeds__dial--reading {
+    display: block;
+    right: calc(-1 * clamp(20px, 4vw, 64px));
+    transform: translateX(50%);
+    opacity: 0.75;
+  }
+}
+/* narrow phones: no room beside "1/1000", so the dial stands just above the readout, in the empty band */
+@media (max-width: 479.98px) { .speeds__dial--reading { bottom: calc(100% + 6px); height: min(70vw, 26svh); } }
+/* large phones and small tablets: beside the readout, bottom-aligned with the measured line, so it rises
+   into the empty band and never reaches the speed cells below */
+@media (min-width: 480px) and (max-width: 767.98px) { .speeds__dial--reading { bottom: 0; height: min(52vw, 46svh); } }
+.dial__face { fill: rgba(255, 255, 255, 0.05); stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.4; }
+.dial__knurl { stroke: rgba(255, 255, 255, 0.45); stroke-width: 1; }
+.dial__ring { fill: none; stroke: rgba(255, 255, 255, 0.4); stroke-width: 1.2; }
+.dial__tick { stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.dial__num { fill: #fff; font: 400 20px var(--font-source-serif), Georgia, serif; }
+.dial__index { fill: #fff; }
+
+.speeds__readout {
+  font-size: clamp(5rem, 12vw, 15.5rem);
+  line-height: 1;   /* Young Serif's figures descend (the 5 of 1/125): leave them room */
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+@media (max-width: 479.98px) { .speeds__readout { font-size: 23vw; } }
+@media (min-width: 480px) and (max-width: 767.98px) { .speeds__readout { font-size: 16vw; } }
+.speeds__set { display: inline-block; }
+
+.speeds__cell {
+  border-radius: 14px;
+  padding: 0.5rem 0.25rem;
+  text-align: center;
+  font-size: var(--text-small);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.09);
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
+}
+.speeds__cell[data-state="next"] { opacity: 0.4; }
+.speeds__cell[data-state="now"] { background: #fff; color: var(--color-biro); }
+
+/* ---------- the exposure counter: a little round window, bottom left ---------- */
+.counter {
+  position: fixed;
+  left: 14px; bottom: 14px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  overflow: clip;
+  color: #f4f4f4;
+  background: radial-gradient(circle at 50% 35%, #2b2b30, #121214 70%);
+  box-shadow: inset 0 0 0 2px #3c3c42, inset 0 2px 4px rgba(0, 0, 0, 0.6), 0 6px 18px -6px rgba(0, 0, 0, 0.5);
+  font: 600 15px var(--font-source-serif), Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.counter__num { display: block; }
+@media (max-width: 1023.98px) { .counter { display: none; } }

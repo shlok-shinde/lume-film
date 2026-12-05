@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MotionSwitch from "@/components/motion-switch";
 
 const PAGES = [
   { label: "Work", href: "/" },
@@ -8,6 +9,7 @@ const PAGES = [
 ];
 
 const SECTIONS = [
+  { label: "The shutter", href: "/#shutter" },
   { label: "The camera", href: "/#camera" },
   { label: "Focusing", href: "/#focusing" },
   { label: "Specifications", href: "/#specifications" },
@@ -63,7 +65,10 @@ export default function Footer() {
 
       <div className="mt-10 flex flex-wrap justify-between gap-4 text-small">
         <span>Lume Camera Co. 2026</span>
-        <a href="#top" className={linkClass}>Back to top</a>
+        <span className="flex gap-6">
+          <MotionSwitch />
+          <a href="#top" className={linkClass}>Back to top</a>
+        </span>
       </div>
     </footer>
   );
