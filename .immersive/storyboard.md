@@ -42,3 +42,22 @@ Total runway: about 18 screens (desktop), about 21 (phone, taller stacked chapte
 Alive details: the exposure counter (a round window, bottom left, desktop) advances one frame per
 chapter, and resets to S at the top, as the real one resets when the back opens; the snap and shutter
 sounds play during the rack focus once sound is unlocked by a first tap; a motion switch in the footer.
+
+## Sub-pages (2026-12-06)
+
+### About: "The page is one week at the bench."
+Signature: the camera's biro drawing is assembled part by part as the scroll runs Monday to Saturday (chassis, top plate and shutter, rangefinder windows, lens mount, leather covering, name); a log line per day, day pills, and on Saturday the red "Inspected" stamp comes down with a snap.
+| # | Chapter | Runway | Static |
+|---|---------|--------|--------|
+| 1 | One bench, one week (scene) | 5 (phone 4.5) | finished stamped drawing + the week as a list |
+| 2 | Why film (paper folder, 8.6vw pull quote) | flow | same |
+| 3 | Four rules we build by (stone folder + 1890 street print) | flow | same |
+| 4 | Close: "Your week is booked in March." + waitlist | flow | same |
+
+### Journal: "The page is the darkroom."
+Signature: under a red safelight, the three latest notes come up as prints in the developer tray, rising out of white paper while a timer runs to 1:30; finished prints are laid aside in a fan; then the switch clicks and the room light shows them in full tone.
+| # | Chapter | Runway | Static |
+|---|---------|--------|--------|
+| 1 | Journal (scene) | 4.5 (phone 4) | lights on, three prints fanned, the notes listed |
+| 2 | All notes: ruled index cards, native <details>, open to read | flow | same |
+| 3 | Close: "The next roll is in the tank." + waitlist | flow | same |

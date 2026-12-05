@@ -40,6 +40,7 @@ export function CameraFront({ className, title = "Drawing of the Lume One from t
         </pattern>
       </defs>
       <g {...line}>
+        <g data-part="top">
         {/* rewind knob */}
         <rect x="118" y="112" width="74" height="40" rx="8" />
         {range(11).map((i) => <line key={`rw${i}`} x1={125 + i * 6} y1="117" x2={125 + i * 6} y2="147" strokeWidth="1.2" />)}
@@ -52,20 +53,28 @@ export function CameraFront({ className, title = "Drawing of the Lume One from t
         <rect x="596" y="86" width="28" height="18" rx="6" />
         {/* advance lever */}
         <path d="M668 126 L742 116 Q754 115 752 125 L674 140 Z" />
+        </g>
         {/* body */}
+        <g data-part="chassis">
         <rect x="56" y="150" width="688" height="232" rx="48" fill="var(--drawing-fill, var(--color-paper))" />
-        <rect x="72" y="206" width="656" height="144" fill={`url(#${leather})`} stroke="none" />
-        <path d="M72 206 H728 M72 350 H728" />
         <circle cx="60" cy="182" r="8" />
         <circle cx="740" cy="182" r="8" />
+        </g>
+        <g data-part="covering">
+        <rect x="72" y="206" width="656" height="144" fill={`url(#${leather})`} stroke="none" />
+        <path d="M72 206 H728 M72 350 H728" />
+        </g>
         {/* rangefinder window, frame window, viewfinder window */}
+        <g data-part="windows">
         <rect x="104" y="164" width="62" height="30" rx="8" fill="var(--drawing-fill, var(--color-paper))" />
         <path d="M114 186 L130 170" strokeWidth="1.4" />
         <rect x="244" y="162" width="124" height="34" rx="5" fill="var(--drawing-fill, var(--color-paper))" />
         {range(23).map((i) => <line key={`fw${i}`} x1={250 + i * 5} y1="166" x2={250 + i * 5} y2="192" strokeWidth="0.9" />)}
         <rect x="566" y="160" width="128" height="38" rx="10" fill="var(--drawing-fill, var(--color-paper))" />
         <path d="M580 190 L604 166 M598 190 L614 174" strokeWidth="1.4" />
+        </g>
         {/* lens: mount, aperture ring, focus ring, bezel, glass */}
+        <g data-part="lens">
         <circle cx={lens.cx} cy={lens.cy} r="104" fill="var(--drawing-fill, var(--color-paper))" />
         <circle cx={lens.cx} cy={lens.cy} r="97" />
         {range(36).map((i) => <line key={`ap${i}`} {...radial(lens.cx, lens.cy, 91, 97, i * 10)} strokeWidth="1.2" />)}
@@ -80,10 +89,11 @@ export function CameraFront({ className, title = "Drawing of the Lume One from t
         {/* lens release */}
         <circle cx="462" cy="262" r="10" />
         <circle cx="462" cy="262" r="4" />
+        </g>
         {/* where the camera sits on the desk */}
-        <path d="M110 420 H700 M150 428 H660 M200 435 H600" strokeWidth="1.2" opacity="0.6" />
+        <path data-part="chassis" d="M110 420 H700 M150 428 H660 M200 435 H600" strokeWidth="1.2" opacity="0.6" />
       </g>
-      <text x="472" y="186" textAnchor="middle" fill="currentColor" style={{ font: "400 19px var(--font-young-serif)" }}>
+      <text data-part="name" x="472" y="186" textAnchor="middle" fill="currentColor" style={{ font: "400 19px var(--font-young-serif)" }}>
         Lume One
       </text>
     </svg>

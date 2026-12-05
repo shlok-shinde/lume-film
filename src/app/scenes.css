@@ -179,3 +179,181 @@ html:not(.is-motion) .patch__ghost { opacity: 0; }          /* static: focused, 
 }
 .counter__num { display: block; }
 @media (max-width: 1023.98px) { .counter { display: none; } }
+
+/* ================= About: one week at the bench ================= */
+.bench__title {
+  font-size: clamp(3.25rem, 9vw, 11.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+@media (max-width: 767.98px) { .bench__title { font-size: 13.5vw; } }
+
+.bench__day {
+  min-width: 3.4rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  text-align: center;
+  font-size: var(--text-small);
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
+}
+.bench__day[data-state="next"] { opacity: 0.4; }
+.bench__day[data-state="now"] { background: var(--color-biro); color: #fff; }
+
+.bench__card { padding: clamp(16px, 3vw, 44px) clamp(16px, 3vw, 44px) clamp(10px, 2vw, 28px); }
+.is-motion .bench__card { max-height: 56svh; display: grid; place-items: center; }
+.is-motion .bench__drawing { width: min(100%, calc((56svh - 2 * clamp(16px, 3vw, 44px)) * 1.82)); }
+@media (max-width: 1023.98px) {
+  .is-motion .bench__card { max-height: 34svh; }
+  .is-motion .bench__drawing { width: min(100%, calc((34svh - 32px) * 1.82)); }
+}
+
+/* the inspection stamp, inked once on Saturday */
+.bench__stamp {
+  position: absolute;
+  right: clamp(12px, 3vw, 40px);
+  bottom: clamp(12px, 3vw, 36px);
+  display: grid;
+  place-items: center;
+  width: clamp(84px, 9vw, 128px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid rgba(214, 52, 52, 0.85);
+  box-shadow: inset 0 0 0 5px #fdfdfc, inset 0 0 0 6.5px rgba(214, 52, 52, 0.85);
+  color: rgba(214, 52, 52, 0.9);
+  font-size: clamp(0.55rem, 0.5rem + 0.25vw, 0.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transform: rotate(-12deg);
+  mix-blend-mode: multiply;
+  align-content: center;
+  gap: 2px;
+}
+.bench__stamp strong { font-family: var(--font-young-serif); font-size: 1.7em; font-weight: 400; letter-spacing: 0; text-transform: none; }
+
+.about__quote {
+  font-size: clamp(3rem, 8.6vw, 10.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  max-width: 14ch;
+}
+.about__close-title {
+  font-size: clamp(2.5rem, 5.4vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.about__close {
+  background-image:
+    radial-gradient(90% 90% at 92% 0%, rgba(138, 168, 255, 0.45), rgba(138, 168, 255, 0) 62%),
+    radial-gradient(70% 80% at 0% 100%, rgba(6, 22, 110, 0.4), rgba(6, 22, 110, 0) 70%),
+    var(--grain-fine);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 40px 80px -40px rgba(26, 75, 224, 0.65);
+}
+
+/* ================= Journal: the darkroom ================= */
+.darkroom {
+  --safelight: 0;
+  position: relative;
+  color: var(--color-paper);
+  background: #0f0d0d;
+}
+.darkroom .scene__stage {
+  background:
+    radial-gradient(70% 55% at 72% 8%, rgb(205 38 24 / calc(var(--safelight) * 0.42)), transparent 70%),
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+.darkroom__title {
+  font-size: clamp(4.5rem, 13vw, 16rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+}
+@media (max-width: 767.98px) { .darkroom__title { font-size: 21vw; } }
+
+/* the developing tray and the prints in it */
+.tray {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  width: min(100%, 40rem);
+  margin-inline: auto;
+  border-radius: 34px;
+  background: linear-gradient(180deg, #1d1a1a, #121010);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.06), inset 0 -18px 40px rgba(0, 0, 0, 0.5), 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  display: grid;
+  place-items: center;
+}
+.is-motion .tray { width: min(100%, 40rem, calc(52svh * 1.25)); }
+@media (max-width: 1023.98px) { .is-motion .tray { width: min(88%, calc(36svh * 1.25)); } }
+
+.print {
+  --dev: 1;
+  position: absolute;
+  width: 58%;
+  transition: none;
+}
+/* static: the three prints laid out in a fan, the newest on top */
+.print:nth-child(1) { transform: translate(-30%, -6%) rotate(-9deg) scale(0.86); z-index: 1; }
+.print:nth-child(2) { transform: translate(26%, -10%) rotate(7deg) scale(0.88); z-index: 2; }
+.print:nth-child(3) { z-index: 3; }
+.print__sheet {
+  padding: 7% 7% 4%;
+  border-radius: 10px;
+  background: #f6f4ef;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 34px -16px rgba(0, 0, 0, 0.7);
+  position: relative;
+}
+/* the safelight: red light on white paper; the room light shows true tone */
+.print__sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #b8432e;
+  mix-blend-mode: multiply;
+  opacity: calc(var(--safelight) * 0.72);
+  pointer-events: none;
+}
+.print__image {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: clip;
+  border-radius: 3px;
+  background: #f6f4ef;
+}
+/* development: the image rises out of white paper, faint and flat first, then dense */
+.print__image img { filter: contrast(calc(0.35 + var(--dev) * 0.65)) brightness(calc(1.9 - var(--dev) * 0.9)); }
+.print__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f6f4ef;
+  opacity: calc(1 - var(--dev));
+}
+.print__caption { margin-top: 0.5em; font-size: clamp(0.65rem, 0.6rem + 0.25vw, 0.85rem); font-style: italic; color: #55524c; text-align: center; }
+
+.darkroom__timer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(100%, 40rem);
+  margin: 0.9rem auto 0;
+  font-size: var(--text-small);
+  color: rgba(255, 255, 255, 0.65);
+}
+.darkroom__time { font-family: var(--font-young-serif); font-size: 1.35em; color: rgb(255 120 100 / calc(0.35 + var(--safelight) * 0.65)); }
+html:not(.is-motion) .darkroom__timer { display: none; }
+
+.journal__counter {
+  justify-self: center;
+  font-size: clamp(8rem, 20vw, 22rem);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.75);
+}
+@media (max-width: 1023.98px) { .journal__counter { display: none; } }
+@media (max-width: 479.98px) { .bench__day { min-width: 0; flex: 1; padding: 0.3rem 0; } .bench__days { flex-wrap: nowrap; gap: 4px; } }
